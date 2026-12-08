@@ -21,7 +21,7 @@
     "packages/shared"
   ],
   "scripts": {
-    "build": "npm run build --workspace=apps/server && npm run build --workspace=apps/dashboard && npm run build --workspace=apps/website",
+    "build": "npm run build --workspace=packages/shared && npm run build --workspace=apps/server && npm run build --workspace=apps/dashboard && npm run build --workspace=apps/website",
     "build:server": "npm run build --workspace=apps/server",
     "build:dashboard": "npm run build --workspace=apps/dashboard",
     "build:website": "npm run build --workspace=apps/website",
