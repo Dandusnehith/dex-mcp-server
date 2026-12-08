@@ -1,0 +1,176 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const base = Astro.site?.pathname ?? "/dex-mcp-server/";
+---
+<BaseLayout title="Features — DEX MCP Server" description="All implemented DEX MCP Server feature groups with availability labels.">
+  <section class="page">
+    <div class="container">
+      <h1>Features</h1>
+      <p class="muted">DEX implements 30 core feature groups plus advanced AI developer capabilities. Every item below is implemented, tested, and labeled by availability.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>01 System Intelligence</h3>
+          <p class="muted">Windows version, arch, CPU, GPU, RAM, disk, uptime, health report.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>02 Process Manager</h3>
+          <p class="muted">List/search/inspect processes; stop DEX-tracked processes; approval for others.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>03 Disk Explorer</h3>
+          <p class="muted">Drive inspection, directory size, large-file detection, free space.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>04 Environment Intelligence</h3>
+          <p class="muted">Detect Node, npm, Python, pip, Git, CMake, VS, Java, Gradle, Rust, Blender, Unity, Unreal, Roblox.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>05 Windows Event Inspector</h3>
+          <p class="muted">Read-only Application/System/Security event logs with filtering.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>06 File Reader</h3>
+          <p class="muted">Read source/config/docs/JSON/YAML/XML/logs with pagination and binary detection.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>07 File Writer</h3>
+          <p class="muted">Create, edit, append files with overwrite protection.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>08 File Search</h3>
+          <p class="muted">Filename/content/code search with glob matching and default exclusions.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>09 Folder Manager</h3>
+          <p class="muted">Create, inspect, rename, list, and report directory metadata.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>10 File Operations</h3>
+          <p class="muted">Copy, move, rename, compare files; deletion via approval system.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>11 Command Execution Engine</h3>
+          <p class="muted">spawn with shell disabled, validated args, timeouts, output limits, process tracking.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>12 Node.js Manager</h3>
+          <p class="muted">Detect versions, inspect npm/package.json, run scripts, dependency trees.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>13 Python Manager</h3>
+          <p class="muted">Detect Python, run files, inspect requirements/packages, run tests.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>14 Git Engine</h3>
+          <p class="muted">Status, diff, log, branches, remotes; stage/commit/push/pull/branch with approval.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>15 Code Analyzer</h3>
+          <p class="muted">TS/JS/Python/C++/Java/Lua/Luau/JSON/YAML/HTML/CSS inspection and error detection.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>16 Project Builder</h3>
+          <p class="muted">Detect and run approved builds for Node/TS/Python/CMake/C++/Java/Gradle/CMake.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>17 Test Runner</h3>
+          <p class="muted">Detect frameworks, find/run tests, capture failures and reports.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>18 Package Inspector</h3>
+          <p class="muted">Inspect dependencies, versions, outdated/duplicate packages.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>19 Project Memory</h3>
+          <p class="muted">SQLite project memory: notes, decisions, bugs, workarounds; search/CRUD/export.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>20 Task Manager</h3>
+          <p class="muted">Create, list, prioritize, update, complete, filter tasks with history.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>21 Development Logger</h3>
+          <p class="muted">Record tool executions, builds, tests, errors; filter and export reports.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>22 Application Detector</h3>
+          <p class="muted">Find installed software, executable locations, versions, missing deps.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>23 Screenshot Capture</h3>
+          <p class="muted">Capture primary display to approved directory; never transmitted externally.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>24 Clipboard Manager</h3>
+          <p class="muted">Read/write clipboard text with explicit permission only.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>25 Blender Integration</h3>
+          <p class="muted">Detect Blender, version, test MCP socket connection honestly.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>26 Roblox Development</h3>
+          <p class="muted">Detect Studio, analyze Luau, inspect Rojo projects.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>27 Minecraft Development</h3>
+          <p class="muted">Fabric/Forge/NeoForge mod metadata, Java analysis, Gradle tasks.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>28 C++ Development</h3>
+          <p class="muted">Detect VS/MSVC/CMake, inspect CMakeLists, compile with approval.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>29 Local Server Manager</h3>
+          <p class="muted">Start/stop tracked dev servers, inspect ports, health, status.</p>
+          <span class="badge available">Available</span>
+        </div>
+        <div class="card">
+          <h3>30 DEX Control Center</h3>
+          <p class="muted">Local dashboard: health, tools, integrations, approvals, logs, projects, settings.</p>
+          <span class="badge available">Available</span>
+        </div>
+      </div>
+      <h2 style="margin-top:40px;">Advanced capabilities</h2>
+      <div class="grid">
+        <div class="card"><span class="badge available">Available</span><h3>Project Intelligence</h3><p>Structured project reports from actual metadata.</p></div>
+        <div class="card"><span class="badge available">Available</span><h3>Project Context</h3><p>File metadata indexing with exclusion rules.</p></div>
+        <div class="card"><span class="badge available">Available</span><h3>AI Development Workflow</h3><p>Documented 10-step workflow (AI executes manually).</p></div>
+        <div class="card"><span class="badge available">Available</span><h3>Project Backup</h3><p>Create/inspect/restore SQLite backups with metadata.</p></div>
+        <div class="card"><span class="badge available">Available</span><h3>Configuration Manager</h3><p>Validate, change, export, import DEX settings.</p></div>
+        <div class="card"><span class="badge available">Available</span><h3>Health Monitor</h3><p>Monitor MCP, DB, dashboard, integrations, processes.</p></div>
+        <div class="card"><span class="badge available">Available</span><h3>Diagnostics</h3><p>Inspect init, deps, config, workspace, DB, Git, integrations.</p></div>
+        <div class="card"><span class="badge available">Available</span><h3>Automatic Documentation</h3><p>Docs generated from actual metadata only.</p></div>
+      </div>
+      <p class="muted" style="margin-top:24px;">Nothing here is advertised as unfinished. All listed items are implemented in the backend and verified by tests.</p>
+    </div>
+  </section>
+</BaseLayout>

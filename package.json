@@ -1,0 +1,44 @@
+{
+  "name": "dex-mcp-server",
+  "private": true,
+  "version": "0.1.0-dev",
+  "description": "A secure, modular TypeScript Model Context Protocol server for Windows AI developer automation, local development tools, and game development integrations.",
+  "creator": "Dandusnehith",
+  "studio": "DS_DEX_DEV Studios",
+  "license": "UNLICENSED",
+  "homepage": "https://dandusnehith9-rgb.github.io/dex-mcp-server/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dandusnehith9-rgb/dex-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dandusnehith9-rgb/dex-mcp-server/issues"
+  },
+  "workspaces": [
+    "apps/server",
+    "apps/dashboard",
+    "apps/website",
+    "packages/shared"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=apps/server && npm run build --workspace=apps/dashboard && npm run build --workspace=apps/website",
+    "build:server": "npm run build --workspace=apps/server",
+    "build:dashboard": "npm run build --workspace=apps/dashboard",
+    "build:website": "npm run build --workspace=apps/website",
+    "test": "npm run test --workspace=apps/server",
+    "test:all": "npm run test --workspace=apps/server && npm run test --workspace=apps/dashboard",
+    "lint": "npm run lint --workspace=apps/server && npm run lint --workspace=apps/dashboard",
+    "dev:server": "npm run dev --workspace=apps/server",
+    "dev:dashboard": "npm run dev --workspace=apps/dashboard",
+    "installer": "cmd /c scripts\\install.bat"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.0",
+    "vitest": "^3.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

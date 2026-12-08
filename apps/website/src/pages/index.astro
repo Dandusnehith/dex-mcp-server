@@ -1,0 +1,84 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const base = Astro.site?.pathname ?? "/dex-mcp-server/";
+---
+<BaseLayout title="DEX MCP Server — Your AI. Your PC. Your Development Environment." description="A powerful local-first Model Context Protocol server connecting AI coding agents with secure Windows development tools, projects, and automation.">
+  <section class="hero">
+    <div class="tags">
+      <span class="tag">Local-first</span>
+      <span class="tag">STDIO primary</span>
+      <span class="tag">Windows 11</span>
+      <span class="tag">OpenCode native</span>
+      <span class="tag">Secure approvals</span>
+    </span>
+    <h1>Your AI.<br />Your PC.<br />Your development environment.</h1>
+    <p>A powerful local-first Model Context Protocol server connecting AI coding agents with secure Windows development tools, projects, and automation.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="https://github.com/dandusnehith9-rgb/dex-mcp-server" class="btn">View on GitHub</a>
+      <a href={base}documentation class="btn btn-outline">Read Documentation</a>
+      <a href={base}downloads class="btn btn-outline">View Releases</a>
+      <a href={base}getting-started class="btn btn-outline">Get Started</a>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="container">
+      <h2>Feature groups</h2>
+      <p class="muted">DEX implements 30 core feature groups plus advanced AI developer capabilities, all gated by a real human approval engine and workspace allowlisting.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="badge available">Available</span>
+          <h3>System Intelligence</h3>
+          <p>Windows version, CPU/GPU/RAM/disk, uptime, health report.</p>
+        </div>
+        <div class="card">
+          <span class="badge available">Available</span>
+          <h3>File Reader / Writer</h3>
+          <p>Read, write, edit, append files with pagination and binary detection.</p>
+        </div>
+        <div class="card">
+          <span class="badge available">Available</span>
+          <h3>Command Execution</h3>
+          <p>Spawn-approved binaries, shell disabled, timeouts, output limits.</p>
+        </div>
+        <div class="card">
+          <span class="badge available">Available</span>
+          <h3>Git Engine</h3>
+          <p>Status, diff, log, branches, remotes; stage/commit/push with approval.</p>
+        </div>
+        <div class="card">
+          <span class="badge available">Available</span>
+          <h3>Project Memory</h3>
+          <p>Persistent SQLite memory separated by project (notes, decisions, bugs).</p>
+        </div>
+        <div class="card">
+          <span class="badge available">Available</span>
+          <h3>Integrations</h3>
+          <p>OpenCode, Blender, Roblox, Minecraft, VS, CMake, Python, Node.js, Git.</p>
+        </div>
+        <div class="card">
+          <span class="badge available">Available</span>
+          <h3>Approval Center</h3>
+          <p>Human approval for dangerous operations, bound to exact action details.</p>
+        </div>
+        <div class="card">
+          <span class="badge available">Available</span>
+          <h3>Control Center</h3>
+          <p>Local dashboard: health, tools, integrations, approvals, logs, settings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" style="border-top:1px solid var(--border);">
+    <div class="container">
+      <h2>Client compatibility</h2>
+      <p class="muted">DEX is an MCP server (STDIO primary, optional authenticated Streamable HTTP). It works with any MCP-compatible AI client.</p>
+      <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
+        <div class="card"><span class="badge available">Available</span><h3>OpenCode</h3><p>Primary AI client; registered via local STDIO MCP config.</p></div>
+        <div class="card"><span class="badge available">Available</span><h3>Claude Code</h3><p>Optional guidance; verify the client actually supports MCP.</p></div>
+        <div class="card"><span class="badge available">Available</span><h3>GitHub MCP</h3><p>Discovery of real exposed tools; no invented schemas.</p></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

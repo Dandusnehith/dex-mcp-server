@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const base = Astro.site?.pathname ?? "/dex-mcp-server/";
+---
+<BaseLayout title="Not found — DEX MCP Server" description="Page not found.">
+  <section class="page">
+    <div class="container" style="text-align:center;">
+      <h1>404 — Page not found</h1>
+      <p class="muted">The page you're looking for doesn't exist.</p>
+      <a href={base} class="btn">Go home</a>
+      <a href={base}documentation class="btn btn-outline">Read documentation</a>
+    </div>
+  </section>
+</BaseLayout>

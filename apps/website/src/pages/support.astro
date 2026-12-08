@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const base = Astro.site?.pathname ?? "/dex-mcp-server/";
+---
+<BaseLayout title="Support — DEX MCP Server" description="Support channels, bug reporting, troubleshooting for DEX MCP Server.">
+  <section class="page">
+    <div class="container">
+      <h1>Support</h1>
+      <p class="muted">Get help with DEX MCP Server.</p>
+      <h2>Channels</h2>
+      <ul>
+        <li><strong>Bug reports &amp; feature requests:</strong> <a href="https://github.com/dandusnehith9-rgb/dex-mcp-server/issues">GitHub Issues</a></li>
+        <li><strong>Documentation:</strong> <a href={base}documentation>Technical documentation</a></li>
+        <li><strong>Troubleshooting:</strong> See the Troubleshooting section in documentation; run <code>scripts\diagnose.bat</code>.</li>
+      </ul>
+      <h2>Reporting a bug</h2>
+      <p>Include: Windows version, Node.js/npm version, DEX version, the MCP tool called, input arguments, full error output, and (sanitized) logs. Never include passwords, tokens, or personal paths.</p>
+      <h2>Security disclosures</h2>
+      <p>See SECURITY.md in the repository for vulnerability reporting guidance.</p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,60 @@
+{
+  "version": "0.1.0-dev",
+  "server": {
+    "name": "dex-mcp-server",
+    "transport": "stdio",
+    "http": {
+      "enabled": false,
+      "host": "127.0.0.1",
+      "port": 41735,
+      "requireAuth": true,
+      "allowedOrigins": ["http://127.0.0.1"]
+    }
+  },
+  "workspaces": {
+    "default": "",
+    "allowed": []
+  },
+  "permissions": {
+    "defaultLevel": "READ",
+    "requireApprovalFor": ["WRITE", "EXECUTE", "INSTALL", "GIT_WRITE", "PROCESS_CONTROL"]
+  },
+  "commands": {
+    "allowList": [],
+    "blockedList": [],
+    "requireApproval": []
+  },
+  "execution": {
+    "defaultTimeoutMs": 60000,
+    "maxTimeoutMs": 600000,
+    "maxConcurrent": 8,
+    "maxOutputBytes": 4194304
+  },
+  "files": {
+    "maxReadBytes": 2097152,
+    "maxWriteBytes": 2097152
+  },
+  "integrations": {},
+  "database": {
+    "migrations": true,
+    "backup": true
+  },
+  "logging": {
+    "level": "info",
+    "file": true,
+    "maxFileSizeBytes": 10485760,
+    "maxFiles": 5
+  },
+  "dashboard": {
+    "enabled": true,
+    "host": "127.0.0.1",
+    "port": 41736,
+    "authEnabled": true,
+    "sessionTtlMs": 86400000
+  },
+  "approvals": {
+    "enabled": true,
+    "ttlMs": 3600000,
+    "requireHumanConfirmation": true
+  }
+}

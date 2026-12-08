@@ -1,0 +1,40 @@
+{
+  "name": "@dex/server",
+  "version": "0.1.0-dev",
+  "private": true,
+  "description": "DEX MCP Server backend - the actual MCP server (STDIO primary, optional Streamable HTTP)",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "dex-mcp-server": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "lint": "eslint src tests --ext .ts",
+    "prestart": "npm run build"
+  },
+  "dependencies": {
+    "@dex/shared": "0.1.0-dev",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@types/cookie-parser": "^1.4.10",
+    "better-sqlite3": "13.2.0",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.0",
+    "zod": "3.24.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.0",
+    "@types/express": "^4.17.0",
+    "@types/node": "^22.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "~5.8.0",
+    "vitest": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

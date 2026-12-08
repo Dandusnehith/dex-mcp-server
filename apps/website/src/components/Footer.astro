@@ -1,0 +1,23 @@
+---
+const base = Astro.site?.pathname ?? "/dex-mcp-server/";
+---
+<footer>
+  <div class="container">
+    <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start;">
+      <div class="brand" style="margin-bottom:8px;">DEX<span class="blue"> MCP</span> Server</div>
+      <p style="color:#8b939d;font-size:0.9rem;max-width:600px;margin:0;">A secure, modular TypeScript Model Context Protocol server for Windows AI developer automation, local development tools, and game development integrations.</p>
+      <div style="display:flex;gap:16px;margin-top:10px;">
+        <a href="https://github.com/dandusnehith9-rgb/dex-mcp-server" class="btn btn-outline" style="padding:8px 16px;font-size:0.9rem;">View on GitHub</a>
+        <a href={base}documentation class="btn" style="padding:8px 16px;font-size:0.9rem;">Read Documentation</a>
+      </div>
+    </div>
+    <div style="margin-top:26px;border-top:1px solid var(--border);padding-top:16px;font-size:0.85rem;color:#8b939d;">
+      Created by Dandusnehith &bull; DS_DEX_DEV Studios &bull; MIT-style (no explicit license &mdash; see repository) &bull; Local-first, secure by default
+    </div>
+  </div>
+</footer>
+<style>
+  .blue { color: #22c3ee; }
+  .brand { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.5px; }
+  .brand .blue { color: #22c3ee; }
+</style>

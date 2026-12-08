@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const base = Astro.site?.pathname ?? "/dex-mcp-server/";
+---
+<BaseLayout title="Documentation — DEX MCP Server" description="Technical documentation for installing, configuring, and using DEX MCP Server.">
+  <section class="page">
+    <div class="container">
+      <h1>Documentation</h1>
+      <p class="muted">All documentation is generated from actual DEX implementation and verified behavior.</p>
+      <h2>Contents</h2>
+      <ul>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#quick-start">Quick start</a></li>
+        <li><a href="#installation">Installation</a></li>
+        <li><a href="#configuration">Configuration</a></li>
+        <li><a href="#opencode">OpenCode setup</a></li>
+        <li><a href="#mcp">MCP protocol</a></li>
+        <li><a href="#tools">Tool reference</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#prompts">Prompts</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#approvals">Approvals</a></li>
+        <li><a href="#database">Database</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+      </ul>
+      <h2 id="introduction">Introduction</h2>
+      <p>DEX MCP Server is a secure, modular TypeScript Model Context Protocol server for Windows AI developer automation. It connects AI coding agents (primary: OpenCode) with secure local Windows development resources through STDIO (primary) or optional authenticated Streamable HTTP.</p>
+      <h2 id="quick-start">Quick start</h2>
+      <ol>
+        <li>Run <code>scripts\install.bat</code> (or <code>setup.ps1</code>) to install dependencies, build, and register DEX with OpenCode.</li>
+        <li>OpenCode detects the new <code>dex-mcp-server</code> STDIO MCP server automatically (config watches live).</li>
+        <li>Call a read-only tool, e.g. <code>dex_system_overview</code>, to verify the connection.</li>
+        <li>Open the dashboard at <code>http://127.0.0.1:41736</code> and sign in.</li>
+      </ol>
+      <h2 id="installation">Installation</h2>
+      <p>The Windows installer checks Node.js/npm/Git, installs dependencies, builds backend/dashboard/website, runs tests, creates data directories, writes <code>config/default.json</code> and user <code>.dex-mcp.local.json</code>, backs up existing OpenCode config, registers DEX, and validates MCP initialization.</p>
+      <h2 id="configuration">Configuration</h2>
+      <p>Default config ships at <code>config/default.json</code>. User config lives at <code>%APPDATA%\DEX-MCP-Server\.dex-mcp.local.json</code> (outside the source tree). Invalid config fails with a useful Zod error message. HTTP is disabled by default and bound to loopback with auth when enabled.</p>
+      <h2 id="opencode">OpenCode setup</h2>
+      <p>DEX registers itself under <code>mcp.servers["dex-mcp-server"]</code> in <code>%USERPROFILE%\.config\opencode\opencode.json</code> using the real schema (<code>type</code>, <code>command</code>, <code>environment</code>, <code>timeout</code>). Existing servers (e.g. blender) and providers are preserved; a backup is made before modification.</p>
+      <h2 id="mcp">MCP protocol</h2>
+      <p>STDOUT is reserved for MCP protocol messages only; logs go to stderr/files. Capabilities: tools, resources, prompts.</p>
+      <h2 id="tools">Tool reference</h2>
+      <p>121 <code>dex_</code>-prefixed tools across 30 feature groups. Each has a unique name, description, Zod input schema, permission classification, timeout, error handling, and logging. See the dashboard Tool Explorer.</p>
+      <h2 id="resources">Resources</h2>
+      <ul>
+        <li><code>dex://system/overview</code></li><li><code>dex://system/environment</code></li><li><code>dex://system/health</code></li><li><code>dex://tools/catalog</code></li><li><code>dex://projects</code></li><li><code>dex://integrations</code></li><li><code>dex://tasks</code></li><li><code>dex://logs/recent</code></li><li><code>dex://configuration/public</code></li>
+      </ul>
+      <h2 id="prompts">Prompts</h2>
+      <p>15 structured prompts (analyze-project, diagnose-build, investigate-compiler-error, review-git-repo, dev-environment-report, security-audit, inspect-minecraft-mod, analyze-roblox-luau, inspect-blender-integration, release-checklist, pull-request-summary, investigate-failed-tests, review-architecture, generate-documentation, backup-report). They provide context to the AI client; they are not autonomous.</p>
+      <h2 id="security">Security</h2>
+      <p>Workspace allowlisting, traversal/junction/symlink escape protection, command allowlisting, argument validation, timeouts, output limits, audit logging, explicit destructive-operation approval, HTTP auth/CSRF/rate-limit/origin validation, loopback-only default.</p>
+      <h2 id="approvals">Approvals</h2>
+      <p>Dangerous operations create a pending approval with full action details, a unique ID, and TTL. A human must approve/reject via the dashboard. The AI cannot approve its own dangerous operation. Decisions are recorded immutably.</p>
+      <h2 id="database">Database</h2>
+      <p>SQLite (better-sqlite3) with migrations, prepared statements, transactions, integrity checks, backup/restore, safe shutdown. Tables: projects, tasks, project_memory, activity_logs, execution_history, build_history, test_history, managed_processes, integrations, pending_approvals, audit_events, configuration_metadata, backup_metadata.</p>
+      <h2 id="troubleshooting">Troubleshooting</h2>
+      <ul>
+        <li>MCP not initializing: check <code>config/default.json</code> and <code>.dex-mcp.local.json</code> are valid JSON; run <code>scripts\diagnose.bat</code>.</li>
+        <li>Tool returns workspace error: the target path is outside an approved workspace. Add the workspace via the dashboard Settings.</li>
+        <li>Dashboard won't start: port 41736 may be in use; ensure HTTP auth is configured.</li>
+        <li>OpenCode doesn't show DEX tools: verify <code>dex-mcp-server</code> is in <code>opencode.json</code> <code>mcp.servers</code> and reload OpenCode.</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

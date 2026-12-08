@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const base = Astro.site?.pathname ?? "/dex-mcp-server/";
+---
+<BaseLayout title="Integrations — DEX MCP Server" description="Integration documentation for OpenCode, Blender, Roblox, Minecraft, and other tools.">
+  <section class="page">
+    <div class="container">
+      <h1>Integrations</h1>
+      <p class="muted">DEX reports integration state honestly: detection is not a connection. States: NOT_INSTALLED, NOT_CONFIGURED, DISCONNECTED, CONNECTING, CONNECTED, DEGRADED, ERROR, VERIFIED.</p>
+      <h2>Integration categories</h2>
+      <table>
+        <thead><tr><th>Integration</h2><th>Detected</th><th>Configured</th><th>State</th><th>Notes</th></tr>
+        <tbody>
+          <tr><td>OpenCode</td><td>Yes</td><td>Yes</td><td><span class="badge available">VERIFIED</span></td><td>Primary AI client; STDIO registered.</td></tr>
+          <tr><td>Blender</td><td>Yes (5.3)</td><td>Optional</td><td><span class="badge">NOT_CONFIGURED</span></td><td>MCP socket on 127.0.0.1:9876; connection not tested.</td></tr>
+          <tr><td>Roblox Studio</td><td>Yes</td><td>No</td><td><span class="badge">NOT_CONFIGURED</span></td><td>Filesystem detection only; no bridge.</td></tr>
+          <tr><td>Minecraft</td><td>Project-based</td><td>No</td><td><span class="badge">NOT_CONFIGURED</span></td><td>Fabric/Forge/NeoForge mod analysis.</td></tr>
+          <tr><td>Visual Studio</td><td>Installer present</td><td>No</td><td><span class="badge">NOT_CONFIGURED</span></td><td>devenv.exe detection.</td></tr>
+          <tr><td>CMake</td><td>No</td><td>No</td><td><span class="badge">NOT_INSTALLED</span></td><td>Not found on this machine.</td></tr>
+          <tr><td>Python</td><td>Yes (3.15.2)</td><td>Yes</td><td><span class="badge available">CONNECTED</span></td><td>On PATH.</td></tr>
+          <tr><td>Node.js</td><td>Yes (v26.13.1)</td><td>Yes</td><td><span class="badge available">CONNECTED</span></td><td>On PATH.</td></tr>
+          <tr><td>Git</td><td>Yes (2.56.1)</td><td>Yes</td><td><span class="badge available">CONNECTED</span></td><td>On PATH.</td></tr>
+        </tbody>
+      </table>
+      <h2>OpenCode</h2>
+      <p>DEX is registered in OpenCode's <code>mcp.servers</code> as a local STDIO server. All 121 <code>dex_</code> tools are exposed. Connection verified via live smoke test.</p>
+      <h2>Blender</h2>
+      <p>Blender 5.3 detected at <code>C:\Program Files\Blender Foundation\Blender 5.3\blender-launcher.exe</code>. A configured MCP endpoint can be tested with <code>dex_blender_connection_test</code>, which reports the real result and never fakes connectivity.</p>
+      <h2>Roblox Studio</h2>
+      <p>Detected via filesystem. No authenticated Studio bridge is configured; DEX does not claim Studio access without a real connection.</p>
+      <h2>Minecraft</h2>
+      <p>Fabric/Forge/NeoForge mod metadata inspection and Gradle task execution (with approval).</p>
+      <h2>State definitions</h2>
+      <ul>
+        <li><b>VERIFIED:</b> connection passed an actual capability/health test.</li>
+        <li><b>CONNECTED:</b> session established but not capability-tested.</li>
+        <li><b>DETECTED/NOT_CONFIGURED:</b> present but not set up.</li>
+        <li><b>NOT_INSTALLED:</b> not found.</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

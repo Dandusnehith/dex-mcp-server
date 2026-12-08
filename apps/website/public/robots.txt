@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dandusnehith9-rgb.github.io/dex-mcp-server/sitemap-0.xml

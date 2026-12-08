@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const base = Astro.site?.pathname ?? "/dex-mcp-server/";
+---
+<BaseLayout title="Downloads — DEX MCP Server" description="Download DEX MCP Server releases from GitHub.">
+  <section class="page">
+    <div class="container">
+      <h1>Downloads</h1>
+      <p class="muted">Releases are published as GitHub release artifacts. No download URLs are invented.</p>
+      <div class="card" style="border:1px dashed var(--border);">
+        <h2>Latest release</h2>
+        <p class="muted">Check the GitHub releases page for the latest version, release notes, and actual artifacts (checksums included).</p>
+        <a href="https://github.com/dandusnehith9-rgb/dex-mcp-server/releases" class="btn">View releases on GitHub</a>
+        <p class="muted" style="margin-top:12px;">Minimum system requirements: Windows 11, Node.js 20+, npm, Git. ~1 GB free disk.</p>
+      </div>
+      <h2>Installation</h2>
+      <p>Run <code>scripts\install.bat</code> (or <code>setup.ps1</code>) on Windows. It detects required tools, builds all components, runs tests, creates data directories, writes configuration, backs up and registers OpenCode, and validates MCP initialization.</p>
+      <h2>Verification</h2>
+      <p>Release archives include SHA-256 checksums. Verify checksums after downloading.</p>
+    </div>
+  </section>
+</BaseLayout>

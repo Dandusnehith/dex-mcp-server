@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const base = Astro.site?.pathname ?? "/dex-mcp-server/";
+---
+<BaseLayout title="Security — DEX MCP Server" description="DEX security architecture: workspace allowlisting, approvals, audit logging, HTTP security.">
+  <section class="page">
+    <div class="container">
+      <h1>Security</h1>
+      <p class="muted">Security is implemented before powerful PC operations. DEX is local-first and secure by default.</p>
+      <h2>Protections</h2>
+      <ul>
+        <li>Workspace allowlisting (%USERPROFILE%\OneDrive\Desktop by default; user-addable).</li>
+        <li>Directory traversal, symlink, and Windows junction escape protection via realpath checks.</li>
+        <li>Command allowlisting, argument validation, execution timeouts, output-size limits.</li>
+        <li>Concurrency limits, temporary-file protection, local-network restrictions.</li>
+        <li>Explicit destructive-operation approval; process ownership tracking; audit logging.</li>
+        <li>HTTP disabled by default; loopback binding; authentication; CSRF; rate limits; origin validation.</li>
+        <li>No secrets in plaintext, frontend JS, or localStorage; no auth tokens in database.</li>
+      </ul>
+      <h2>Permission levels</h2>
+      <table>
+        <thead><tr><th>Level</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>READ</td><td>Read approved workspace information.</td></tr>
+          <tr><td>WRITE</td><td>Create/modify files in approved writable workspaces.</td></tr>
+          <tr><td>EXECUTE</td><td>Run approved executables and dev tasks.</td></tr>
+          <tr><td>INSTALL</td><td>Install packages after human approval.</td></tr>
+          <tr><td>GIT_WRITE</td><td>Modify Git state after approval.</td></tr>
+          <tr><td>PROCESS_CONTROL</td><td>Manage DEX processes; approval to terminate others.</td></tr>
+          <tr><td>ADMINISTRATIVE</td><td>Unavailable by default; never auto-elevates.</td></tr>
+        </tbody>
+      </table>
+      <h2>Approval engine</h2>
+      <p>Dangerous operations: pending operation created → full action details displayed → unique ID → human approves/rejects via dashboard → approval bound to exact details → executed only as approved → decision recorded. The AI cannot self-approve.</p>
+      <h2>Data</h2>
+      <p>User data (database, logs, backups) is kept outside published source directories. Nothing personal is published.</p>
+    </div>
+  </section>
+</BaseLayout>

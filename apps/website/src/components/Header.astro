@@ -1,0 +1,23 @@
+---
+const base = Astro.site?.pathname ?? "/dex-mcp-server/";
+---
+<header>
+  <div class="bar">
+    <a href={base} class="brand">DEX<span class="blue"> MCP</span> <span style="color:#8b939d;font-size:0.8rem;margin-left:6px;">Server</span></a>
+    <nav>
+      <a href={base}>Home</a>
+      <a href={base}features>Features</a>
+      <a href={base}documentation>Documentation</a>
+      <a href={base}integrations>Integrations</a>
+      <a href={base}security>Security</a>
+      <a href={base}downloads>Downloads</a>
+      <a href={base}changelog>Changelog</a>
+      <a href={base}development>Development</a>
+      <a href={base}status>Status</a>
+      <a href={base}support>Support</a>
+    </nav>
+  </div>
+</header>
+<style>
+  .blue { color: #22c3ee; }
+</style>

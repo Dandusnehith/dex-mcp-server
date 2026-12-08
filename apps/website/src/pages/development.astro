@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const base = Astro.site?.pathname ?? "/dex-mcp-server/";
+---
+<BaseLayout title="Development — DEX MCP Server" description="Development setup, repository structure, testing, and contribution process.">
+  <section class="page">
+    <div class="container">
+      <h1>Development</h1>
+      <p class="muted">How to build, test, and contribute to DEX MCP Server.</p>
+      <h2>Repository structure</h2>
+      <pre><code>dex-mcp-server/
+  apps/server      MCP backend (TypeScript)
+  apps/dashboard   React + Vite control center
+  apps/website     Astro documentation site (GitHub Pages)
+  packages/shared  Shared Zod schemas and types
+  integrations/    Blender, Roblox, Minecraft, Unity, Unreal adapters
+  docs/            Technical documentation
+  scripts/         Windows installer (.bat / .ps1)
+  tests/           Vitest test suites</code></pre>
+      <h2>Local build</h2>
+      <pre><code>npm install
+npm run build
+npm test</code></pre>
+      <h2>Testing</h2>
+      <p>Vitest suites cover MCP init/discovery/execution, security (traversal, junction, approvals), files, Git, database, dashboard API, and website build. Tests use temporary workspaces and mock unavailable applications.</p>
+      <h2>Contributing</h2>
+      <p>See CONTRIBUTING.md. Open issues and pull requests on GitHub. Follow the code quality rules: strict TypeScript, no <code>any</code>, no fake features or integrations.</p>
+    </div>
+  </section>
+</BaseLayout>

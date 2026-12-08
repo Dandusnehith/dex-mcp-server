@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const base = Astro.site?.pathname ?? "/dex-mcp-server/";
+---
+<BaseLayout title="Changelog — DEX MCP Server" description="Actual DEX MCP Server changelog.">
+  <section class="page">
+    <div class="container">
+      <h1>Changelog</h1>
+      <p class="muted">Documents actual changes. No release history is invented.</p>
+      <h2>0.1.0-dev — Initial functional development release</h2>
+      <ul>
+        <li>MCP server backend (TypeScript, @modelcontextprotocol/sdk 1.32.2): initialize, tool discovery/execution, resources, prompts, STDIO transport, optional Streamable HTTP.</li>
+        <li>121 <code>dex_</code>-prefixed tools across 30 feature groups plus advanced capabilities.</li>
+        <li>Security: workspace allowlisting, traversal/junction/symlink escape protection, command allowlisting, approval engine, audit logging.</li>
+        <li>SQLite database (better-sqlite3) with migrations, backup/restore.</li>
+        <li>Integrations: OpenCode, Blender, Roblox, Minecraft, VS, CMake, Python, Node.js, Git (honest availability reporting).</li>
+        <li>DEX Control Center dashboard (React + Vite) with real HTTP API, auth, CSRF, rate limiting.</li>
+        <li>Windows installer scripts and OpenCode registration.</li>
+        <li>GitHub Actions CI/CD and GitHub Pages website.</li>
+      </ul>
+      <p class="muted">See CHANGELOG.md in the repository for the full, authoritative record.</p>
+      <a href="https://github.com/dandusnehith9-rgb/dex-mcp-server/blob/main/CHANGELOG.md" class="btn">View CHANGELOG.md</a>
+    </div>
+  </section>
+</BaseLayout>
