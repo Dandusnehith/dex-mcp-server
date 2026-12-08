@@ -45,7 +45,7 @@ jobs:
         with:
           path: apps/website/dist
 
-      # https://github.com/actions/deploy-pages/releases/tag/v4.0.6
+      # https://github.com/actions/deploy-pages/releases/tag/v4.0.5 (commit d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e)
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4.0.6
+        uses: actions/deploy-pages@v4.0.5
