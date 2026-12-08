@@ -37,7 +37,7 @@ jobs:
       - name: Create server artifact
         run: |
           tar -czf dex-mcp-server-${{ github.ref_name }}.tar.gz \
-            apps/server/dist apps/dashboard/dist config/default.json scripts install.bat setup.ps1 README.md
+            apps/server/dist apps/dashboard/dist config/default.json scripts README.md
 
       - name: Generate release notes
         run: |
