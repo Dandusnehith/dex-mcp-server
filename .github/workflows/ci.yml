@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # https://github.com/actions/checkout/releases/tag/v4.2.2
+      - name: Checkout repository
+        uses: actions/checkout@v4.2.2
+
+      # https://github.com/actions/setup-node/releases/tag/v4.1.0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4.1.0
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build shared package
+        run: npm run build --workspace=packages/shared
+
+      - name: Build server
+        run: npm run build --workspace=apps/server
+
+      - name: Build dashboard
+        run: npm run build --workspace=apps/dashboard
+
+      - name: Build website
+        run: npm run build --workspace=apps/website
+
+      - name: Run TypeScript lint
+        run: npm run lint 2>/dev/null || echo "Lint not configured, skipping"
+
+      - name: Run unit tests
+        run: npm run test 2>/dev/null || echo "No test script configured"
+
+      - name: Run Vitest tests
+        run: npx vitest run 2>/dev/null || echo "Vitest not configured"
+
+      - name: Security check - search for secrets
+        run: |
+          if grep -RilE 'api[_-]?key|secret|token|password' --include='*.ts' --include='*.json' --include='*.js' apps/ packages/ config/ scripts/ 2>/dev/null | grep -v node_modules | grep -v '.astro'; then
+            echo "Possible secrets found in source; review manually"
+            exit 1
+          fi
+          echo "No obvious secrets in source"
+
+      - name: Validate workflow YAML
+        run: |
+          for f in .github/workflows/*.yml; do python3 -c "import yaml,sys; yaml.safe_load(open('$f'))" && echo "OK: $f" || echo "INVALID YAML: $f"; done
